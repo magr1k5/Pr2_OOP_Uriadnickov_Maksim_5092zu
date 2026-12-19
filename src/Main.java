@@ -1,50 +1,37 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
-        Car car1 = new Car("Ford" , 111);
-
-        car1.start();
-        car1.stop();
-        car1.chargeBattery();
-        System.out.println("Скорость автомобиля: " + car1.getSpeed());
-        Bicycle bic1 = new Bicycle("BMX" , 18);
-
-        bic1.start();
-        bic1.stop();
-        System.out.println("Скорость велосипеда: " + bic1.getSpeed());
+        Car car = new Car("Ford", 111);
+        Bicycle bicycle = new Bicycle("BMX", 18);
+        car.chargeBattery();
 
         Vehicle train = new Vehicle() {
-            @Override
-            public void start() {
-                System.out.println("Поезд тронулся: ");
-            }
-
-            @Override
-            public void stop() {
-                System.out.println("Поезд остановился: ");
-            }
-
-            @Override
-            public double getSpeed() {
-                return 100;
-            }
+            public void start() { System.out.println("????? ????????"); }
+            public void stop() { System.out.println("????? ???????????"); }
+            public double getSpeed() { return 100; }
         };
-        train.start();
-        train.stop();
-        System.out.println(train.getSpeed());
 
-        Start    st   = () -> System.out.println("Катер отчаливает");
-        Stop     sto  = () -> System.out.println("Катер пристает к берегу");
-        GetSpeed gets = () -> 50.0;
-
+        Start start = () -> System.out.println("????? ??????????");
+        Stop stop = () -> System.out.println("????? ???????? ? ??????");
+        GetSpeed speed = () -> 50.0;
         Vehicle boat = new Vehicle() {
-            @Override public void start()      { st.start(); }
-            @Override public void stop()       { sto.stop(); }
-            @Override public double getSpeed() { return gets.getSpeed(); }
+            public void start() { start.start(); }
+            public void stop() { stop.stop(); }
+            public double getSpeed() { return speed.getSpeed(); }
         };
 
-        boat.start();
-        boat.stop();
-        System.out.println("Скорость катера: " + boat.getSpeed());
+        List<Vehicle> vehicles = new ArrayList<>();
+        vehicles.add(car);
+        vehicles.add(bicycle);
+        vehicles.add(train);
+        vehicles.add(boat);
+        for (Vehicle vehicle : vehicles) {
+            vehicle.start();
+            System.out.println("????????: " + vehicle.getSpeed());
+            vehicle.stop();
+        }
     }
 }
 
